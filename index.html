@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Income & Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header section -->
+    <header>
+        <h1>My Money Tracker</h1>
+        <p>Keep track of your income and expenses</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+
+        <!-- Summary section -->
+        <section class="summary">
+            <h2>Financial Summary</h2>
+
+            <div class="summary-container">
+
+                <div class="summary-card">
+                    <h3>Total Income</h3>
+                    <p id="total-income">₹0.00</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Total Expenses</h3>
+                    <p id="total-expenses">₹0.00</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Available Balance</h3>
+                    <p id="balance">₹0.00</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Add transaction section -->
+        <section class="transaction-form">
+
+            <h2>Add New Transaction</h2>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description"
+                        placeholder="e.g. Monthly pocket money" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount"
+                        placeholder="Enter amount" min="0.01"
+                        step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Pocket Money">Pocket Money</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <button type="submit">Add Transaction</button>
+
+                <p id="error-message" role="alert"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Transaction history -->
+        
+<section class="transaction-history">
+
+    <h2>Transaction History</h2>
+    <div class="transaction-controls">
+
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search transactions..."
+        aria-label="Search transactions"
+    >
+
+    <select id="filter-type" aria-label="Filter by transaction type">
+        <option value="all">All Transactions</option>
+        <option value="income">Income Only</option>
+        <option value="expense">Expenses Only</option>
+    </select>
+
+</div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transaction-list">
+                <!-- Transactions will appear here -->
+            </tbody>
+
+        </table>
+
+        <p id="empty-message">
+            No transactions yet. Add your first transaction!
+        </p>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>My Money Tracker | Manage your money wisely.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+
+/* ==============================
+   1. BASIC PAGE STYLING
+================================= */
+
+:root {
+    --ivory: #FAF6EF;
+    --pink: #F3DCE3;
+    --dark-pink: #D98FA5;
+    --red: #C94C5C;
+    --brown: #493B38;
+    --light-brown: #796965;
+    --white: #FFFFFF;
+    --border: #E9DDD8;
+    --shadow: 0 3px 12px rgba(73, 59, 56, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--ivory);
+    color: var(--brown);
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   2. HEADER
+================================= */
+
+header {
+    background-color: var(--pink);
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+    color: var(--brown);
+}
+
+header p {
+    color: var(--light-brown);
+    font-size: 15px;
+}
+
+
+/* ==============================
+   3. MAIN CONTENT
+================================= */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+section h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+
+/* ==============================
+   4. SUMMARY CARDS
+================================= */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.summary-card {
+    background-color: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--light-brown);
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.summary-card:nth-child(1) p {
+    color: #58876A;
+}
+
+.summary-card:nth-child(2) p {
+    color: var(--red);
+}
+
+.summary-card:nth-child(3) p {
+    color: var(--dark-pink);
+}
+
+
+/* ==============================
+   5. TRANSACTION FORM
+================================= */
+
+.transaction-form {
+    background-color: var(--white);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+#transaction-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--ivory);
+    color: var(--brown);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 0 2px rgba(217, 143, 165, 0.15);
+}
+
+button {
+    padding: 12px 18px;
+    background-color: var(--dark-pink);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#transaction-form button {
+    width: fit-content;
+    align-self: end;
+}
+
+button:hover {
+    background-color: #C47790;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+#error-message {
+    color: var(--red);
+    font-size: 14px;
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   6. TRANSACTION HISTORY
+================================= */
+/* ==============================
+   6. TRANSACTION HISTORY
+================================= */
+
+.transaction-history {
+    background-color: var(--white);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.transaction-history table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.transaction-history thead {
+    background-color: var(--pink);
+}
+
+#transaction-list {
+    display: table-row-group;
+}
+
+.transaction-history th,
+.transaction-history td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.transaction-history th {
+    color: var(--brown);
+    font-weight: bold;
+}
+
+.transaction-history td {
+    color: var(--light-brown);
+    overflow-wrap: break-word;
+}
+
+.transaction-history th:nth-child(1) { width: 35%; }
+.transaction-history th:nth-child(2) { width: 15%; }
+.transaction-history th:nth-child(3) { width: 12%; }
+.transaction-history th:nth-child(4) { width: 10%; }
+.transaction-history th:nth-child(5) { width: 15%; }
+.transaction-history th:nth-child(6) { width: 13%; }
+
+.transaction-history tbody tr:hover {
+    background-color: var(--ivory);
+}
+
+#empty-message {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--light-brown);
+    font-size: 15px;
+}
+
+.delete-btn {
+    background-color: var(--red);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #A93445;
+}
+
+
+
+
+/* ==============================
+   7. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--pink);
+    color: var(--light-brown);
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+
+/* ==============================
+   8. TABLET RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    main {
+        width: 94%;
+    }
+
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* ==============================
+   9. MOBILE RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    header {
+        padding: 23px 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .summary-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card:last-child {
+        grid-column: auto;
+    }
+
+    .summary-card {
+        padding: 18px;
+    }
+
+    .summary-card p {
+        font-size: 22px;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-form,
+    .transaction-history {
+        padding: 18px;
+    }
+
+    #transaction-form button {
+        width: 100%;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+    }
+}
+
+/* TABLE CONTAINER */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--pink);
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    color: var(--brown);
+    font-weight: bold;
+}
+
+td {
+    color: var(--light-brown);
+}
+
+tbody tr:hover {
+    background-color: var(--ivory);
+}
+
+#empty-message {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--light-brown);
+}
+
+.delete-btn {
+    background-color: var(--red);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+    th, td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
+/* Fix transaction table alignment */
+
+.transaction-history table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.transaction-history thead {
+    display: table-header-group;
+}
+
+.transaction-history tbody {
+    display: table-row-group;
+    width: 100%;
+}
+
+.transaction-history tr {
+    display: table-row !important;
+    width: 100%;
+}
+
+.transaction-history th,
+.transaction-history td {
+    display: table-cell !important;
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+/* Give columns suitable widths */
+
+.transaction-history th:nth-child(1) { width: 35%; }
+.transaction-history th:nth-child(2) { width: 15%; }
+.transaction-history th:nth-child(3) { width: 12%; }
+.transaction-history th:nth-child(4) { width: 10%; }
+.transaction-history th:nth-child(5) { width: 15%; }
+.transaction-history th:nth-child(6) { width: 13%; }
+
+
+.edit-btn {
+    background-color: var(--dark-pink);
+    color: white;
+    padding: 7px 12px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background-color: #a81a6f;
+}
+
+.transaction-controls {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.transaction-controls input,
+.transaction-controls select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    color: black;
+    font-size: 14px;
+}
+
+.transaction-controls input {
+    flex: 1;
+}
+
+.transaction-controls select {
+    width: 180px;
+}
